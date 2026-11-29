@@ -1,123 +1,89 @@
 # LabReserve
 
-**Sistema de Gestão de Reservas de Laboratórios e Equipamentos**
+**Sistema de Gestão de Reservas de Laboratórios e Equipamentos Industriais**
 
-Projeto académico individual desenvolvido no âmbito da unidade curricular de Introdução à Engenharia de Software Industrial, da Escola Superior Aveiro Norte, Universidade de Aveiro.
+Trabalho Prático Individual (E3) da unidade curricular de **Introdução à Engenharia de Software Industrial**, da Escola Superior Aveiro Norte, Universidade de Aveiro.
 
-## 1. Descrição do Projeto
+## Aceder ao protótipo
 
-O LabReserve é um sistema destinado à gestão de reservas de laboratórios e equipamentos associados a projetos industriais.
+**[Abrir o LabReserve no navegador](https://wkgama99.github.io/TrabalhoIndividual_IESI/)**
 
-O objetivo é facilitar a organização dos recursos disponíveis, permitindo gerir utilizadores, projetos, reservas e incidentes.
+O protótipo foi desenvolvido com HTML, CSS e JavaScript e inclui ecrãs de painel geral, consulta de recursos, nova reserva, lista de reservas, incidentes e administração.
 
-## 2. Tecnologias Utilizadas
+**Nota:** o protótipo é uma demonstração académica, com dados exemplificativos em memória. **Não está ligado ao PostgreSQL**, não possui autenticação real e as alterações efetuadas na interface desaparecem ao atualizar a página.
 
-- PostgreSQL 18 — Sistema de gestão de base de dados
-- pgAdmin 4 — Administração da base de dados
-- Visual Studio Code — Desenvolvimento e organização do código SQL
-- draw.io — Modelação dos diagramas UML
-- Git e GitHub — Controlo de versões
+## Objetivo
 
-## 3. Estrutura da Base de Dados
+Organizar a utilização partilhada de laboratórios e equipamentos industriais, permitindo associar reservas a utilizadores e projetos e identificar situações de indisponibilidade, conflitos de horários e incidentes.
 
-A base de dados é composta por seis tabelas:
+## Tecnologias
 
-- `utilizador` — Gestão dos utilizadores do sistema
-- `recurso` — Gestão de laboratórios e equipamentos
-- `projeto` — Registo dos projetos industriais
-- `reserva` — Gestão das reservas
-- `reservarecurso` — Associação de recursos a reservas
-- `incidente` — Registo de problemas nos recursos
+- PostgreSQL 18 e pgAdmin 4 — implementação, consultas e administração da base de dados
+- SQL e PL/pgSQL — tabelas, validações, procedimentos armazenados, triggers e view
+- HTML, CSS e JavaScript — protótipo navegável
+- draw.io — diagramas UML
+- VS Code, Git e GitHub — desenvolvimento e controlo de versões
+- GitHub Pages — publicação do protótipo
 
+## Base de dados
 
-## 4. Funcionalidades Desenvolvidas
+A base de dados contém **6 tabelas**:
 
-- Criação de uma base de dados relacional com seis tabelas.
-- Inserção de dados de exemplo.
-- Implementação de dez consultas SQL.
-- Associação de reservas a utilizadores, projetos e recursos.
-- Implementação de dois triggers para validação de reservas.
-- Implementação de três procedimentos armazenados:
-  - Criar reservas.
-  - Cancelar reservas.
-  - Registar incidentes.
-- Prevenção de reservas com horários sobrepostos.
-- Validação de datas e utilizadores ativos.
-- Rejeição de reservas de recursos indisponíveis.
-- Criação da VIEW `vw_reservas_afetadas` para identificar reservas associadas a recursos indisponíveis.
-- Realização de testes de integridade e concorrência.
+| Tabela | Registos na versão final |
+| --- | ---: |
+| `utilizador` | 20 |
+| `recurso` | 20 |
+| `projeto` | 20 |
+| `reserva` | 20 |
+| `reservarecurso` | 24 |
+| `incidente` | 20 |
+| **Total** | **124** |
 
+A tabela `reservarecurso` implementa a relação muitos-para-muitos entre reservas e recursos.
 
-## 5. Ficheiros SQL
+Foram criadas **10 consultas SQL**, **3 procedimentos armazenados** (`criar_reserva`, `cancelar_reserva`, `registar_incidente`), **2 triggers** e a view `vw_reservas_afetadas`.
 
-- `01_criar_tabelas.sql` — Estrutura da base de dados
-- `02_inserir_dados.sql` — Dados iniciais de exemplo
-- `03_consultas.sql` — Dez consultas SQL
-- `04_funcoes_triggers.sql` — Funções e triggers
-- `05_procedimentos.sql` — Três procedimentos armazenados
-- `06_testes.sql` — Consultas e documentação dos testes
-- `07_vistas.sql` — Vista de reservas afetadas por recursos indisponíveis
+Entre as validações implementadas encontram-se a rejeição de intervalos de tempo inválidos, utilizadores inativos, recursos indisponíveis e conflitos de horários. Foram também testadas alterações e reativações de reservas, bem como cenários específicos de concorrência.
 
+## Estrutura do repositório
 
-## 6. Estado do Desenvolvimento
+- `Base de Dados/01_criar_tabelas.sql` — estrutura das tabelas e relações
+- `Base de Dados/02_inserir_dados.sql` — 73 registos iniciais
+- `Base de Dados/03_consultas.sql` — 10 consultas SQL
+- `Base de Dados/04_funcoes_triggers.sql` — funções e triggers
+- `Base de Dados/05_procedimentos.sql` — procedimentos armazenados
+- `Base de Dados/06_testes.sql` — consultas e documentação dos testes
+- `Base de Dados/07_vistas.sql` — view `vw_reservas_afetadas`
+- `Base de Dados/08_completar_dados.sql` — complemento de demonstração até 124 registos
+- `docs/` — protótipo publicado no GitHub Pages
+- `Diagrama De Classes.drawio` e `LabReserve_Casos_de_Uso_Vertical.drawio` — ficheiros editáveis dos diagramas
+- `ImagemDigaramaUML.png` e `UseCases.png` — imagens dos diagramas
 
-A estrutura principal da base de dados foi implementada
-e reconstruída com sucesso numa base independente de testes.
+### Reproduzir a base de dados
 
-Foram realizados testes de:
-- Criação e cancelamento de reservas.
-- Prevenção de conflitos de horários.
-- Validação de datas e utilizadores.
-- Rejeição de recursos indisponíveis.
-- Alteração e reativação de reservas.
-- Bloqueios em operações simultâneas.
-- Identificação de reservas afetadas por manutenção.
+Numa base PostgreSQL **nova e vazia**, executar pela ordem:
 
-A VIEW `vw_reservas_afetadas` foi instalada e testada
-nas bases `labreserve` e `labreserve_teste`.
+1. `01_criar_tabelas.sql`
+2. `02_inserir_dados.sql`
+3. `04_funcoes_triggers.sql`
+4. `05_procedimentos.sql`
+5. `07_vistas.sql`
+6. `08_completar_dados.sql`
 
-A base de dados encontra-se em fase de validação final,
-incluindo a revisão de casos adicionais de integridade
-e a preparação da documentação de entrega.
+Depois, executar `03_consultas.sql` e as verificações de `06_testes.sql` para consultar e validar o resultado. O script `08` pressupõe os dados iniciais e foi previamente testado numa base independente; não deve ser executado indiscriminadamente em bases com outros dados.
 
-## 7. Entrega
+## Testes, backup e restauro
 
-**Data prevista:** 14 de dezembro de 2026.
+A base `labreserve_validacao` foi utilizada para verificar a reconstrução e a inserção complementar de dados. Na base original `labreserve`, foram também executadas verificações de integridade após a atualização, sem identificação de reservas sem recurso, intervalos inválidos, conflitos de horário ou associações ativas a recursos indisponíveis ou utilizadores inativos.
 
+Foi criado um backup PostgreSQL em formato **Custom** da versão atualizada e restaurado com sucesso na base independente `labreserve_restauro_final`. Foram confirmados os **124 registos**, **2 triggers**, **3 procedimentos** e **1 view**.
 
+Por segurança e organização, os ficheiros `.backup` não são incluídos no repositório Git.
 
-## 8. Validacao e Copias de Seguranca
+## Limitações e trabalho futuro
 
-### Reconstrucao da base de dados
+A interface é um protótipo ilustrativo e não executa operações sobre a base de dados real. A autenticação, as autorizações por perfil, a validação de datas futuras e a criação de reservas com vários recursos numa única chamada do procedimento permanecem como aspetos a desenvolver ou integrar.
 
-Foi criada uma base independente,
-`labreserve_validacao`, para verificar
-a reproducibilidade dos scripts SQL.
+---
 
-A reconstrucao foi realizada com sucesso,
-incluindo:
-- 6 tabelas;
-- 73 registos iniciais;
-- 2 triggers;
-- 3 procedimentos armazenados;
-- 1 VIEW.
-
-Foram executadas as dez consultas SQL
-e os testes de validacao sem erros.
-
-### Backup e restauro
-
-Foi criado um backup da base original
-no formato Custom do PostgreSQL:
-
-`labreserve_backup_validado_2026-11-29.backup`
-
-O backup foi restaurado numa nova base
-chamada `labreserve_restauro`.
-
-Foram verificadas as quantidades de
-registos e a existencia dos triggers,
-procedimentos e VIEW.
-
-O teste de restauro foi concluido
-com sucesso.
+**Projeto académico individual · Ano letivo 2026/2027**
