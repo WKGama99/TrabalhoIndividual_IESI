@@ -100,3 +100,33 @@ ORDER BY data_inicio;
 --
 -- Resultado final: 0 reservas afetadas.
 -- Nenhuma reserva foi eliminada.
+
+
+
+-- ==========================================
+-- TESTE 15: Protecao na reativacao de reservas
+-- ==========================================
+
+SELECT
+    POSITION(
+        'recurso indisponivel' IN
+        pg_get_functiondef(
+            'public.verificar_atualizacao_reserva()'::regprocedure
+        )
+    ) > 0 AS protecao_reativacao;
+
+
+-- TESTE MANUAL DE REATIVACAO:
+--
+-- Foi cancelada temporariamente a reserva 1.
+-- O recurso 1 foi colocado como indisponivel.
+-- Tentou-se reativar a reserva.
+--
+-- Resultado esperado e obtido:
+-- ERROR: Nao e possivel reativar a reserva 1:
+-- recurso indisponivel.
+--
+-- O teste foi realizado na base labreserve_teste.
+-- Foi utilizado ROLLBACK para anular as alteracoes.
+--
+-- A funcao corrigida foi instalada na base original.

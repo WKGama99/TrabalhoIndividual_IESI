@@ -64,6 +64,7 @@ CREATE TRIGGER trg_impedir_sobreposicao BEFORE INSERT OR UPDATE ON public.reserv
 -- VALIDAR ALTERACOES DE RESERVAS
 -- ==========================================
 
+
 CREATE OR REPLACE FUNCTION
 public.verificar_atualizacao_reserva()
 RETURNS TRIGGER
@@ -71,7 +72,28 @@ LANGUAGE plpgsql
 AS $$
 BEGIN
 
-    -- Verificar conflitos se a reserva estiver ativa
+    -- Impedir reativacao com recursos indisponiveis
+    IF OLD.estado = 'cancelada'
+       AND NEW.estado = 'ativa'
+       AND EXISTS (
+
+        SELECT 1
+        FROM reservarecurso AS rr
+        JOIN recurso AS rec
+            ON rr.id_recurso = rec.id_recurso
+        WHERE rr.id_reserva = NEW.id_reserva
+          AND rec.estado <> 'disponivel'
+
+    ) THEN
+
+        RAISE EXCEPTION
+            'Nao e possivel reativar a reserva %: recurso indisponivel',
+            NEW.id_reserva;
+
+    END IF;
+
+
+    -- Verificar conflitos de horario
     IF NEW.estado = 'ativa' AND EXISTS (
 
         SELECT 1
@@ -98,6 +120,7 @@ BEGIN
 
 END;
 $$;
+
 
 
 -- Criar o trigger na tabela reserva
