@@ -29,14 +29,23 @@ A base de dados é composta por seis tabelas:
 - `reservarecurso` — Associação de recursos a reservas
 - `incidente` — Registo de problemas nos recursos
 
+
 ## 4. Funcionalidades Desenvolvidas
 
-- Criação da estrutura relacional da base de dados
-- Inserção e consulta de dados
-- Associação de reservas a utilizadores, projetos e recursos
-- Consultas SQL com JOIN, COUNT e GROUP BY
-- Implementação inicial de um trigger de prevenção de reservas sobrepostas
-- Testes de horários sobrepostos e consecutivos
+- Criação de uma base de dados relacional com seis tabelas.
+- Inserção de dados de exemplo.
+- Implementação de dez consultas SQL.
+- Associação de reservas a utilizadores, projetos e recursos.
+- Implementação de dois triggers para validação de reservas.
+- Implementação de três procedimentos armazenados:
+  - Criar reservas.
+  - Cancelar reservas.
+  - Registar incidentes.
+- Prevenção de reservas com horários sobrepostos.
+- Validação de datas e utilizadores ativos.
+- Rejeição de reservas de recursos indisponíveis.
+- Criação da VIEW `vw_reservas_afetadas` para identificar reservas associadas a recursos indisponíveis.
+- Realização de testes de integridade e concorrência.
 
 
 ## 5. Ficheiros SQL
@@ -47,23 +56,29 @@ A base de dados é composta por seis tabelas:
 - `04_funcoes_triggers.sql` — Funções e triggers
 - `05_procedimentos.sql` — Três procedimentos armazenados
 - `06_testes.sql` — Consultas e documentação dos testes
+- `07_vistas.sql` — Vista de reservas afetadas por recursos indisponíveis
+
 
 ## 6. Estado do Desenvolvimento
 
-A estrutura principal da base de dados foi implementada e
-reconstruída com sucesso numa base de dados independente.
+A estrutura principal da base de dados foi implementada
+e reconstruída com sucesso numa base independente de testes.
 
 Foram realizados testes de:
-- Criação e cancelamento de reservas
-- Prevenção de conflitos de horários
-- Validação de datas e utilizadores
-- Rejeição de recursos indisponíveis
-- Alteração e reativação de reservas
-- Bloqueios em operações simultâneas
+- Criação e cancelamento de reservas.
+- Prevenção de conflitos de horários.
+- Validação de datas e utilizadores.
+- Rejeição de recursos indisponíveis.
+- Alteração e reativação de reservas.
+- Bloqueios em operações simultâneas.
+- Identificação de reservas afetadas por manutenção.
 
-A base de dados permanece em fase de validação final.
-Falta consolidar os testes e rever casos adicionais
-de concorrência e integridade dos dados.
+A VIEW `vw_reservas_afetadas` foi instalada e testada
+nas bases `labreserve` e `labreserve_teste`.
+
+A base de dados encontra-se em fase de validação final,
+incluindo a revisão de casos adicionais de integridade
+e a preparação da documentação de entrega.
 
 ## 7. Entrega
 

@@ -70,3 +70,33 @@ WHERE a.id_reserva < b.id_reserva
   AND b.estado = 'ativa'
   AND a.data_inicio < b.data_fim
   AND a.data_fim > b.data_inicio;
+
+
+
+-- TESTE 13: Verificar se a VIEW existe
+
+SELECT
+    viewname
+FROM pg_views
+WHERE schemaname = 'public'
+  AND viewname = 'vw_reservas_afetadas';
+
+
+-- TESTE 14: Consultar reservas afetadas
+
+SELECT *
+FROM vw_reservas_afetadas
+ORDER BY data_inicio;
+
+
+-- TESTE MANUAL DE MANUTENCAO:
+--
+-- Foi colocado temporariamente o recurso 1
+-- no estado 'indisponivel'.
+--
+-- Resultado: 4 reservas afetadas.
+--
+-- A alteracao foi anulada com ROLLBACK.
+--
+-- Resultado final: 0 reservas afetadas.
+-- Nenhuma reserva foi eliminada.
