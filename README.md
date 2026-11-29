@@ -83,3 +83,41 @@ e a preparação da documentação de entrega.
 ## 7. Entrega
 
 **Data prevista:** 14 de dezembro de 2026.
+
+
+
+## 8. Validacao e Copias de Seguranca
+
+### Reconstrucao da base de dados
+
+Foi criada uma base independente,
+`labreserve_validacao`, para verificar
+a reproducibilidade dos scripts SQL.
+
+A reconstrucao foi realizada com sucesso,
+incluindo:
+- 6 tabelas;
+- 73 registos iniciais;
+- 2 triggers;
+- 3 procedimentos armazenados;
+- 1 VIEW.
+
+Foram executadas as dez consultas SQL
+e os testes de validacao sem erros.
+
+### Backup e restauro
+
+Foi criado um backup da base original
+no formato Custom do PostgreSQL:
+
+`labreserve_backup_validado_2026-11-29.backup`
+
+O backup foi restaurado numa nova base
+chamada `labreserve_restauro`.
+
+Foram verificadas as quantidades de
+registos e a existencia dos triggers,
+procedimentos e VIEW.
+
+O teste de restauro foi concluido
+com sucesso.
