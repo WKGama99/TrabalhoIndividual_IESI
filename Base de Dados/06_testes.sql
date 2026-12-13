@@ -130,3 +130,51 @@ SELECT
 -- Foi utilizado ROLLBACK para anular as alteracoes.
 --
 -- A funcao corrigida foi instalada na base original.
+
+
+-- ==========================================
+-- VALIDACOES AUTOMATICAS DE INTEGRIDADE
+-- ==========================================
+-- Este bloco nao altera dados. Interrompe a execucao se encontrar
+-- inconsistencias estruturais ou de reservas ativas.
+
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM reserva
+        WHERE data_inicio IS NULL
+           OR data_fim IS NULL
+           OR data_fim <= data_inicio
+    ) THEN
+        RAISE EXCEPTION 'Falha: existem reservas com intervalos invalidos';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+        FROM reserva AS a
+        JOIN reservarecurso AS ra ON ra.id_reserva = a.id_reserva
+        JOIN reservarecurso AS rb ON rb.id_recurso = ra.id_recurso
+        JOIN reserva AS b ON b.id_reserva = rb.id_reserva
+        WHERE a.id_reserva < b.id_reserva
+          AND a.estado = 'ativa'
+          AND b.estado = 'ativa'
+          AND a.data_inicio < b.data_fim
+          AND a.data_fim > b.data_inicio
+    ) THEN
+        RAISE EXCEPTION 'Falha: existem reservas ativas com horarios sobrepostos';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1
+        FROM reserva AS r
+        JOIN reservarecurso AS rr ON rr.id_reserva = r.id_reserva
+        JOIN recurso AS rec ON rec.id_recurso = rr.id_recurso
+        WHERE r.estado = 'ativa'
+          AND rec.estado <> 'disponivel'
+    ) THEN
+        RAISE EXCEPTION 'Falha: existem reservas ativas com recursos indisponiveis';
+    END IF;
+
+    RAISE NOTICE 'Validacoes de integridade concluidas sem inconsistencias.';
+END;
+$$;
