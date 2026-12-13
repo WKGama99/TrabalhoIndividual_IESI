@@ -14,4 +14,4 @@ Navegar entre ecrãs; pesquisar/filtrar recursos; criar e cancelar reservas (inc
 **IMPORTANTE:** é uma demonstração de interface. Os dados são exemplificativos, não estão ligados à base PostgreSQL e não há autenticação real. As alterações desaparecem quando se atualiza a página.
 
 ## Publicar no GitHub Pages
-Coloque esta pasta `docs` na raiz do repositório, faça commit e push. No GitHub, em Settings → Pages, escolha Deploy from a branch → `main` → `/docs` → Save. O GitHub fornecerá o URL público. Consulte o estado da publicação antes de colocar o link no relatório.
+A pasta `docs` já está na raiz deste repositório. Para publicar ou atualizar o protótipo, faça commit e push das alterações. No GitHub, abra Settings → Pages e escolha Deploy from a branch → `main` → `/docs` → Save. Aguarde que a publicação termine e confirme o URL apresentado pelo GitHub.
