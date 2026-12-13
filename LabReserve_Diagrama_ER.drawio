@@ -52,7 +52,7 @@
         <mxCell id="label_u_r_n" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;rounded=0;fontSize=12;" value="0..*" vertex="1">
           <mxGeometry height="24" width="37" x="444" y="226" as="geometry" />
         </mxCell>
-        <mxCell id="rel_res_proj" edge="1" parent="1" source="reserva" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeWidth=1.1;exitX=1;exitY=0.39;exitDx=0;exitDy=0;entryX=0;entryY=0.46;entryDx=0;entryDy=0;entryPerimeter=0;" target="projeto_attrs">
+        <mxCell id="rel_res_proj" edge="1" parent="1" source="reserva" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeWidth=1.1;exitX=1;exitY=0.39;exitDx=0;exitDy=0;entryX=0;entryY=0.46;entryDx=0;entryDy=0;entryPerimeter=0;" target="projeto">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="label_r_p_n" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;rounded=0;fontSize=12;" value="0..*" vertex="1">
