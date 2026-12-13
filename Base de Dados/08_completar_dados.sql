@@ -2,7 +2,8 @@
 -- LabReserve | Complemento de dados para o requisito E3
 -- OBJETIVO: 20 reservas e 20 incidentes em dados de DEMONSTRACAO.
 -- EXECUTAR PRIMEIRO APENAS na base labreserve_validacao.
--- Pre-requisitos: 6 tabelas + dados iniciais + 2 triggers + procedures.
+-- Pre-requisitos: 6 tabelas + dados iniciais + trigger de conflitos instalado.
+-- Os procedimentos armazenados nao sao chamados por este script.
 -- O script e transacional; recusa contagens inesperadas.
 -- Nunca aplicar na base original antes de validar os resultados.
 -- =============================================================
@@ -54,8 +55,8 @@ BEGIN
 
             INSERT INTO reserva(id_utilizador,id_projeto,data_inicio,data_fim,estado)
             VALUES (id_utilizador_escolhido,id_projeto_escolhido,
-                    TIMESTAMP '2026-12-08 09:00:00' + (i - 1) * INTERVAL '1 day',
-                    TIMESTAMP '2026-12-08 11:00:00' + (i - 1) * INTERVAL '1 day',
+                    (CURRENT_DATE + i) + TIME '09:00:00',
+                    (CURRENT_DATE + i) + TIME '11:00:00',
                     'ativa')
             RETURNING id_reserva INTO id_reserva_criada;
 
