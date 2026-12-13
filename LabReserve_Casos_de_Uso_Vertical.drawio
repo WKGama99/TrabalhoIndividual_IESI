@@ -4,6 +4,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
+        <mxCell id="LabReserve_SystemBoundary" value="Sistema LabReserve" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#666666;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1"><mxGeometry x="350" y="30" width="500" height="1050" as="geometry" /></mxCell>
         <mxCell id="K1eYzFiGxXNfEPxC8LYe-2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" value="Colaborador" vertex="1">
           <mxGeometry height="200" width="110" x="30" y="410" as="geometry" />
         </mxCell>
@@ -99,6 +100,7 @@
             <mxPoint x="1100" y="450" as="targetPoint" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="K1eYzFiGxXNfEPxC8LYe-31" edge="1" parent="1" source="K1eYzFiGxXNfEPxC8LYe-3" target="K1eYzFiGxXNfEPxC8LYe-11" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value=""><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="K1eYzFiGxXNfEPxC8LYe-32" edge="1" parent="1" source="K1eYzFiGxXNfEPxC8LYe-18" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="" target="K1eYzFiGxXNfEPxC8LYe-3">
           <mxGeometry height="50" relative="1" width="50" x="-0.6242" as="geometry">
             <Array as="points" />
