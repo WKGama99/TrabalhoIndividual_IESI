@@ -1,7 +1,7 @@
 -- =============================================================
 -- LabReserve | Complemento de dados para o requisito E3
 -- OBJETIVO: 20 reservas e 20 incidentes em dados de DEMONSTRACAO.
--- EXECUTAR PRIMEIRO APENAS na base labreserve_validacao.
+-- Executar primeiro numa base de validacao independente (ex.: labreserve_validacao).
 -- Pre-requisitos: 6 tabelas + dados iniciais + trigger de conflitos instalado.
 -- Os procedimentos armazenados nao sao chamados por este script.
 -- O script e transacional; recusa contagens inesperadas.
