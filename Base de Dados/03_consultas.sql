@@ -111,7 +111,7 @@ ORDER BY total_reservas DESC, u.nome ASC;
 
 
 
--- CONSULTA 8: Recursos disponiveis num horario
+-- CONSULTA 8: Recursos disponiveis nas proximas duas horas
 
 SELECT
     r.id_recurso,
@@ -127,8 +127,8 @@ AND NOT EXISTS (
         ON rr.id_reserva = res.id_reserva
     WHERE rr.id_recurso = r.id_recurso
       AND res.estado = 'ativa'
-      AND res.data_inicio < '2026-12-03 13:00:00'
-      AND res.data_fim > '2026-12-03 11:00:00'
+      AND res.data_inicio < CURRENT_TIMESTAMP + INTERVAL '2 hours'
+      AND res.data_fim > CURRENT_TIMESTAMP
 )
 ORDER BY r.tipo, r.nome;
 
