@@ -1,6 +1,6 @@
 -- LABRESERVE: dados de exemplo com ordem corrigida
--- Executar apenas em labreserve_teste, com todas as tabelas vazias
--- Este ficheiro é uma alternativa ao 02_inserir_dados.sql durante a validação
+-- Executar numa base de dados nova, depois de 01_criar_tabelas.sql.
+-- Todas as seis tabelas devem estar vazias; o script aborta se encontrar dados.
 
 BEGIN;
 
