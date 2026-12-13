@@ -123,7 +123,7 @@ SELECT
 -- Tentou-se reativar a reserva.
 --
 -- Resultado esperado e obtido:
--- ERROR: Nao e possivel reativar a reserva 1:
+-- ERROR: Nao e possivel manter a reserva 1 ativa:
 -- recurso indisponivel.
 --
 -- O teste foi realizado na base labreserve_teste.
