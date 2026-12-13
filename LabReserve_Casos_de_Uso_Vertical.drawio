@@ -10,13 +10,13 @@
         <mxCell id="K1eYzFiGxXNfEPxC8LYe-3" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" value="&lt;div&gt;Administrador&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="200" width="110" x="1110" y="410" as="geometry" />
         </mxCell>
-        <mxCell id="K1eYzFiGxXNfEPxC8LYe-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="UC01- Autenticar- se" vertex="1">
+        <mxCell id="K1eYzFiGxXNfEPxC8LYe-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="UC01 - Autenticar-se" vertex="1">
           <mxGeometry height="70" width="400" x="400" y="60" as="geometry" />
         </mxCell>
         <mxCell id="K1eYzFiGxXNfEPxC8LYe-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="UC02- Consultar Recursos" vertex="1">
           <mxGeometry height="70" width="400" x="400" y="150" as="geometry" />
         </mxCell>
-        <mxCell id="K1eYzFiGxXNfEPxC8LYe-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="UC03- Consultar Disponiblidade" vertex="1">
+        <mxCell id="K1eYzFiGxXNfEPxC8LYe-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="UC03 - Consultar Disponibilidade" vertex="1">
           <mxGeometry height="70" width="400" x="400" y="240" as="geometry" />
         </mxCell>
         <mxCell id="K1eYzFiGxXNfEPxC8LYe-11" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="UC04- Criar Reserva" vertex="1">
