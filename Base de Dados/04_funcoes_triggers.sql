@@ -56,7 +56,11 @@ $function$;
 
 
 
-CREATE TRIGGER trg_impedir_sobreposicao BEFORE INSERT OR UPDATE ON public.reservarecurso FOR EACH ROW EXECUTE FUNCTION verificar_conflito_reserva();
+DROP TRIGGER IF EXISTS trg_impedir_sobreposicao ON public.reservarecurso;
+CREATE TRIGGER trg_impedir_sobreposicao
+BEFORE INSERT OR UPDATE ON public.reservarecurso
+FOR EACH ROW
+EXECUTE FUNCTION public.verificar_conflito_reserva();
 
 
 
@@ -72,24 +76,29 @@ LANGUAGE plpgsql
 AS $$
 BEGIN
 
-    -- Impedir reativacao com recursos indisponiveis
-    IF OLD.estado = 'cancelada'
-       AND NEW.estado = 'ativa'
+    -- Bloquear todos os recursos associados por ordem de ID.
+    -- Isto serializa alteracoes concorrentes de datas/estado com novas associacoes.
+    PERFORM rec.id_recurso
+    FROM public.recurso AS rec
+    JOIN public.reservarecurso AS rr
+        ON rr.id_recurso = rec.id_recurso
+    WHERE rr.id_reserva = NEW.id_reserva
+    ORDER BY rec.id_recurso
+    FOR UPDATE OF rec;
+
+    -- Uma reserva ativa nao pode manter recursos indisponiveis.
+    IF NEW.estado = 'ativa'
        AND EXISTS (
-
-        SELECT 1
-        FROM reservarecurso AS rr
-        JOIN recurso AS rec
-            ON rr.id_recurso = rec.id_recurso
-        WHERE rr.id_reserva = NEW.id_reserva
-          AND rec.estado <> 'disponivel'
-
-    ) THEN
-
+            SELECT 1
+            FROM public.reservarecurso AS rr
+            JOIN public.recurso AS rec
+                ON rr.id_recurso = rec.id_recurso
+            WHERE rr.id_reserva = NEW.id_reserva
+              AND rec.estado <> 'disponivel'
+       ) THEN
         RAISE EXCEPTION
-            'Nao e possivel reativar a reserva %: recurso indisponivel',
+            'Nao e possivel manter a reserva % ativa: recurso indisponivel',
             NEW.id_reserva;
-
     END IF;
 
 
@@ -125,6 +134,7 @@ $$;
 
 -- Criar o trigger na tabela reserva
 
+DROP TRIGGER IF EXISTS trg_verificar_atualizacao_reserva ON public.reserva;
 CREATE TRIGGER trg_verificar_atualizacao_reserva
 BEFORE UPDATE OF data_inicio, data_fim, estado
 ON public.reserva
